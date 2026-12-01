@@ -54,6 +54,7 @@ export interface PromoCode {
 // Order here doesn't matter: the page sorts by `added`, newest first.
 export const codes: PromoCode[] = [
   // ---- Working ----
+  { code: 'EXPANSIONHUB', status: 'working', modes: ALL_MODES, added: '2026-12-01', noteKey: 'tarcoins100', reward: tarkovfpspatch },
   { code: 'READ80LV', status: 'working', modes: ALL_MODES, added: '2026-11-17', reward: read80lv },
   { code: 'PCGAMESN', status: 'working', modes: ALL_MODES, added: '2026-08-03', noteKey: 'kordBreach', reward: pcgamesn },
   { code: 'GAMESPARK', status: 'working', modes: ALL_MODES, added: '2026-08-03', noteKey: 'kordBreach', reward: gamespark },
