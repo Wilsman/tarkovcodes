@@ -97,19 +97,19 @@
     "items": {
       "seasonOneSubs2026": {
         "name": "Season one Twitch sub rewards",
-        "note": "Paid: 5 Twitch subs (bought or gifted) to a streamer live in Tarkov. Hot Rod beverage cooler bag, Loui Peeton deluxe wallet, Twitch rare dogtag case. Permanent, all modes."
+        "note": "Paid: 5 Twitch subs (bought or gifted) to a streamer live in Tarkov, 5 to 8 Aug 2026. Hot Rod beverage cooler bag (3x3, holds drinks in 7x7), Loui Peeton deluxe wallet (1x1, holds cash and keycards in 3x3), Twitch rare dogtag case (1x1, 5x5). Permanent, all modes."
       },
       "launchSubs2025": {
         "name": "1.0 launch Twitch sub rewards",
-        "note": "Paid: 5 Twitch subs during the 1.0 launch drops. Escape from Tarkov patch cap, Miller Bros. Blades M-2 Tactical Sword, Loui Peeton Belt Bag (3x2 secure container). Survives wipes."
+        "note": "Paid: 5 Twitch subs during the 1.0 launch drops, Nov to Dec 2025. Escape from Tarkov patch cap, Miller Bros. Blades M-2 Tactical Sword, Fanny pack (Loui Peeton), a 6-slot secure container. Survives wipes."
       },
       "streamerArmband2025": {
-        "name": "Streamer event armband",
-        "note": "Paid: subs during a streamer-run event in Nov 2025, only on the 5 streamers taking part"
+        "name": "Forged In Beta Armband",
+        "note": "Paid: subs on the 5 streamers in Pestily's \"Forged in Beta\" event, just before the 1.0 release in Nov 2025. Some players said the sub drops weren't switched on at first, so not everyone got it."
       },
       "streamerItemCase2024": {
         "name": "Streamer item case",
-        "note": "Paid: \"Support a Streamer\" Twitch Drops, 2 to 8 Sep 2024. 3x3 case (8x11 inside) for the streamer items of Fence's Collector quest. Can't be earned any more, but if you got it you can claim it again here. Otherwise it's a reward from Fence's quest \"Is This a Reference?\"."
+        "note": "Paid: \"Support a Streamer\" Twitch Drops, 2 to 8 Sep 2024. 3x3 case (8x11 inside) for the streamer items of Fence's Collector quest. Can't be earned any more, but if you got it you can claim it again here. Otherwise it's a reward from Fence's quest \"Is This a Reference?\". Battlestate says it can be collected from the website at the start of each wipe."
       }
     }
   },
