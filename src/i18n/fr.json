@@ -93,11 +93,23 @@
       "Ouvrez la page Cadeaux et appuyez sur le bouton cadeau de la carte :",
       "Dans le jeu, ouvrez les Messages, appuyez sur GET sur le colis, puis ouvrez le conteneur dans votre planque"
     ],
-    "ends": "Fin des drops le",
+    "ends": "Jusqu'au",
     "items": {
       "winterDrops2026": {
         "name": "Conteneur du Winter Drops Fest",
         "note": "Twitch Drops : regardez 9 heures pour un conteneur au butin aléatoire (Commun, Rare ou Épique). 15 minutes donnent un badge de profil."
+      },
+      "seasonOneSubs2026": {
+        "name": "Récompenses d'abonnement Twitch de la saison 1",
+        "note": "Payant : 5 abonnements Twitch (achetés ou offerts) à un streamer en live sur Tarkov. Glacière Hot Rod, portefeuille de luxe Loui Peeton, étui à plaques Twitch rare. Permanent, tous les modes."
+      },
+      "launchSubs2025": {
+        "name": "Récompenses d'abonnement Twitch du lancement 1.0",
+        "note": "Payant : 5 abonnements Twitch pendant les drops du lancement 1.0. Casquette à écusson Escape from Tarkov, épée tactique Miller Bros. Blades M-2, sacoche Loui Peeton (conteneur sécurisé 3x2). Conservés après les wipes."
+      },
+      "streamerArmband2025": {
+        "name": "Brassard d'événement streamer",
+        "note": "Payant : abonnements pendant un événement organisé par des streamers en nov. 2025, uniquement chez les 5 streamers participants"
       }
     }
   },

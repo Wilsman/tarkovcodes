@@ -93,11 +93,23 @@
       "Open the Gifts page and press the gift button on the card:",
       "In game, open Messages, press GET on the package, then unpack the container in your stash"
     ],
-    "ends": "Drops end",
+    "ends": "Until",
     "items": {
       "winterDrops2026": {
         "name": "Winter Drops Fest container",
         "note": "Twitch Drops: watch 9 hours for a container of random loot (Common, Rare or Epic). 15 minutes gets a profile badge."
+      },
+      "seasonOneSubs2026": {
+        "name": "Season one Twitch sub rewards",
+        "note": "Paid: 5 Twitch subs (bought or gifted) to a streamer live in Tarkov. Hot Rod beverage cooler bag, Loui Peeton deluxe wallet, Twitch rare dogtag case. Permanent, all modes."
+      },
+      "launchSubs2025": {
+        "name": "1.0 launch Twitch sub rewards",
+        "note": "Paid: 5 Twitch subs during the 1.0 launch drops. Escape from Tarkov patch cap, Miller Bros. Blades M-2 Tactical Sword, Loui Peeton Belt Bag (3x2 secure container). Survives wipes."
+      },
+      "streamerArmband2025": {
+        "name": "Streamer event armband",
+        "note": "Paid: subs during a streamer-run event in Nov 2025, only on the 5 streamers taking part"
       }
     }
   },

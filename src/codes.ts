@@ -11,6 +11,9 @@ import tarkovfpspatch from './assets/rewards/tarkovfpspatch.png';
 import compensation202612 from './assets/rewards/compensation-2026-12.png';
 // Website gifts
 import twitchDropsGift from './assets/rewards/twitch-drops-gift.png';
+import twitchSubsSeason12026 from './assets/rewards/twitch-subs-season1-2026.png';
+import twitchSubsLaunch2025 from './assets/rewards/twitch-subs-launch-2025.png';
+import twitchArmband2025 from './assets/rewards/twitch-armband-2025.png';
 // Expired
 import oneYearOfEscaping from './assets/rewards/1yearofescaping.png';
 import undeadtarkov from './assets/rewards/undeadtarkov.png';
@@ -239,6 +242,10 @@ export interface WebsiteGift {
 
 export const websiteGifts: WebsiteGift[] = [
   { id: 'winter-drops-2026', textKey: 'winterDrops2026', added: '2026-12-12', ends: '2026-12-18', reward: twitchDropsGift },
+  // Paid Twitch sub rewards. The campaigns are over, but claimed-on-Twitch rewards still sit on the Gifts page.
+  { id: 'season-one-subs-2026', textKey: 'seasonOneSubs2026', added: '2026-08-05', ends: '2026-08-08', reward: twitchSubsSeason12026 },
+  { id: 'launch-subs-2025', textKey: 'launchSubs2025', added: '2025-11-15', ends: '2025-12-06', reward: twitchSubsLaunch2025 },
+  { id: 'streamer-armband-2025', textKey: 'streamerArmband2025', added: '2025-11-11', reward: twitchArmband2025 },
 ];
 
 // Shown at the top of the page and used for sitemap.xml's lastmod. Derived from
