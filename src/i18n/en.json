@@ -85,16 +85,20 @@
   },
   "websiteGifts": {
     "title": "Website gifts",
-    "subtitle": "Not a code. These show up on the Gifts page of your Battlestate account, mostly from Twitch Drops. Claim them on the site, then collect them in game.",
+    "subtitle": "Not a code. These show up on the Gifts page of your Battlestate account, mostly from Twitch Drops. Claim them on the site, then collect them in game. Claim soon: a gift can disappear from the page.",
     "stepsAria": "How to claim a website gift",
     "steps": [
       "Link Twitch to your game profile in",
       "Watch Tarkov streams with drops on, then claim the drop in your",
       "Open the Gifts page and press the gift button on the card:",
-      "In game, open Messages, press GET on the package, then unpack the container in your stash"
+      "In game, open Messages and press GET on the package to move the items to your stash"
     ],
     "ends": "Until",
     "items": {
+      "etsGift2026": {
+        "name": "ETS gift",
+        "note": "Holiday gift for players on the Early Test Server (ETS), which every game owner can join from the launcher. Battlestate hasn't posted what's inside; the picture shows a scoped rifle, ammo, a bag, drinks, food and Christmas ornaments."
+      },
       "seasonOneSubs2026": {
         "name": "Season one Twitch sub rewards",
         "note": "Paid: 5 Twitch subs (bought or gifted) to a streamer live in Tarkov, 5 to 8 Aug 2026. Hot Rod beverage cooler bag (3x3, holds drinks in 7x7), Loui Peeton deluxe wallet (1x1, holds cash and keycards in 3x3), Twitch rare dogtag case (1x1, 5x5). Permanent, all modes."

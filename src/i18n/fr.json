@@ -85,16 +85,20 @@
   },
   "websiteGifts": {
     "title": "Cadeaux du site",
-    "subtitle": "Ce n'est pas un code. Ils apparaissent sur la page Cadeaux de votre compte Battlestate, surtout grâce aux Twitch Drops. Récupérez-les sur le site, puis dans le jeu.",
+    "subtitle": "Ce n'est pas un code. Ils apparaissent sur la page Cadeaux de votre compte Battlestate, surtout grâce aux Twitch Drops. Récupérez-les sur le site, puis dans le jeu. Ne tardez pas : un cadeau peut disparaître de la page.",
     "stepsAria": "Comment récupérer un cadeau du site",
     "steps": [
       "Liez Twitch à votre profil de jeu dans",
       "Regardez des streams Tarkov avec les drops activés, puis récupérez le drop dans votre",
       "Ouvrez la page Cadeaux et appuyez sur le bouton cadeau de la carte :",
-      "Dans le jeu, ouvrez les Messages, appuyez sur GET sur le colis, puis ouvrez le conteneur dans votre planque"
+      "Dans le jeu, ouvrez les Messages et appuyez sur GET sur le colis pour placer les objets dans votre planque"
     ],
     "ends": "Jusqu'au",
     "items": {
+      "etsGift2026": {
+        "name": "Cadeau ETS",
+        "note": "Cadeau des fêtes pour les joueurs du serveur de test (ETS), que tout possesseur du jeu peut rejoindre depuis le launcher. Battlestate n'a pas dit ce qu'il contient ; l'image montre un fusil à lunette, des munitions, un sac, des boissons, de la nourriture et des boules de Noël."
+      },
       "seasonOneSubs2026": {
         "name": "Récompenses d'abonnement Twitch de la saison 1",
         "note": "Payant : 5 abonnements Twitch (achetés ou offerts) à un streamer en live sur Tarkov, du 5 au 8 août 2026. Glacière Hot Rod (3x3, boissons en 7x7), portefeuille de luxe Loui Peeton (1x1, argent et cartes d'accès en 3x3), étui à plaques Twitch rare (1x1, 5x5). Permanent, tous les modes."
