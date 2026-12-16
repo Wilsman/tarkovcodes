@@ -9,6 +9,8 @@ import pcgamesn from './assets/rewards/pcgamesn.png';
 import tarkovfpspatch from './assets/rewards/tarkovfpspatch.png';
 // Compensation
 import compensation202612 from './assets/rewards/compensation-2026-12.png';
+// Website gifts
+import twitchDropsGift from './assets/rewards/twitch-drops-gift.png';
 // Expired
 import oneYearOfEscaping from './assets/rewards/1yearofescaping.png';
 import undeadtarkov from './assets/rewards/undeadtarkov.png';
@@ -218,12 +220,33 @@ export const compensations: Compensation[] = [
   { id: 'compensation-2026-12', sent: '2026-12-16', until: '2027-01-15', reward: compensation202612 },
 ];
 
+/**
+ * Website gifts: rewards that show up on profile.tarkov.com/profile/gifts (Twitch
+ * Drops and similar). Claimed on the site, then collected in game.
+ */
+export interface WebsiteGift {
+  /** Anchor id for #links. */
+  id: string;
+  /** Text keys under `websiteGifts.items` in src/i18n/en.json and fr.json. */
+  textKey: keyof typeof en.websiteGifts.items;
+  /** Date the campaign started, YYYY-MM-DD. */
+  added: string;
+  /** Last day of the campaign, YYYY-MM-DD. The gift stays on the site after it. */
+  ends?: string;
+  /** Picture of the gift as the site shows it. */
+  reward: ImageMetadata;
+}
+
+export const websiteGifts: WebsiteGift[] = [
+  { id: 'winter-drops-2026', textKey: 'winterDrops2026', added: '2026-12-12', ends: '2026-12-18', reward: twitchDropsGift },
+];
+
 // Shown at the top of the page and used for sitemap.xml's lastmod. Derived from
 // the newest added/expired date, so it moves with the list on its own.
 export const updated =
   codes
     .flatMap((c) => [c.added, c.expired])
-    .concat(compensations.map((c) => c.sent))
+    .concat(compensations.map((c) => c.sent), websiteGifts.map((g) => g.added))
     .filter((d): d is string => Boolean(d))
     .sort()
     .at(-1) ?? '';

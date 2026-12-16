@@ -83,6 +83,24 @@
     "sent": "Sent",
     "claimBy": "Claim by"
   },
+  "websiteGifts": {
+    "title": "Website gifts",
+    "subtitle": "Not a code. These show up on the Gifts page of your Battlestate account, mostly from Twitch Drops. Claim them on the site, then collect them in game.",
+    "stepsAria": "How to claim a website gift",
+    "steps": [
+      "Link Twitch to your game profile in",
+      "Watch Tarkov streams with drops on, then claim the drop in your",
+      "Open the Gifts page and press the gift button on the card:",
+      "In game, open Messages, press GET on the package, then unpack the container in your stash"
+    ],
+    "ends": "Drops end",
+    "items": {
+      "winterDrops2026": {
+        "name": "Winter Drops Fest container",
+        "note": "Twitch Drops: watch 9 hours for a container of random loot (Common, Rare or Epic). 15 minutes gets a profile badge."
+      }
+    }
+  },
   "codeNotes": {
     "kordBreach": "Kord Breach season code",
     "halloweenMeds": "Meds to help with the Halloween quests",

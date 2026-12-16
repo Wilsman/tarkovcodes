@@ -4,7 +4,7 @@ import '@fontsource/saira-semi-condensed/latin-700.css';
 import '@fontsource/jetbrains-mono/latin-700.css';
 import CodeCard from './CodeCard.astro';
 import { Picture, getImage } from 'astro:assets';
-import { codes, compensations, modes, updated } from '../codes';
+import { codes, compensations, modes, updated, websiteGifts } from '../codes';
 import { getContributors } from '../contributors';
 import fr from '../i18n/fr.json';
 import en from '../i18n/en.json';
@@ -54,6 +54,11 @@ const fmtDate = (iso: string) =>
 const comps = await Promise.all(
   compensations.map(async (c) => ({ ...c, full: await getImage({ src: c.reward, format: 'webp' }) })),
 );
+
+const gifts = await Promise.all(
+  websiteGifts.map(async (g) => ({ ...g, full: await getImage({ src: g.reward, format: 'webp' }) })),
+);
+const giftText = t.websiteGifts.items as Record<string, { name: string; note: string }>;
 
 const contributors = await getContributors();
 const contribTitle = (login: string, n: number) =>
@@ -197,6 +202,55 @@ const contribTitle = (login: string, n: number) =>
                     <span class="note" data-i18n="compensation.note">{t.compensation.note}</span>
                     <time datetime={c.sent} data-comp-date="sent" data-date={c.sent}>{t.compensation.sent} {fmtDate(c.sent)}</time>
                     <time datetime={c.until} data-comp-date="claimBy" data-date={c.until}>{t.compensation.claimBy} {fmtDate(c.until)}</time>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        gifts.length > 0 && (
+          <section class="comp" aria-labelledby="gifts-title">
+            <h2 id="gifts-title" class="comp-title" data-i18n="websiteGifts.title">{t.websiteGifts.title}</h2>
+            <p class="exp-sub" data-i18n="websiteGifts.subtitle">{t.websiteGifts.subtitle}</p>
+            <ol class="steps gift-steps" aria-label={t.websiteGifts.stepsAria} data-i18n-aria="websiteGifts.stepsAria">
+              <li><span class="num">1</span><span class="txt"><span data-i18n="websiteGifts.steps.0">{t.websiteGifts.steps[0]}</span> <a href="https://profile.tarkov.com/profile/accounts" target="_blank" rel="noopener">Linked Accounts</a></span></li>
+              <li><span class="num">2</span><span class="txt"><span data-i18n="websiteGifts.steps.1">{t.websiteGifts.steps[1]}</span> <a href="https://www.twitch.tv/drops/inventory" target="_blank" rel="noopener">Twitch Inventory</a></span></li>
+              <li><span class="num">3</span><span class="txt"><span data-i18n="websiteGifts.steps.2">{t.websiteGifts.steps[2]}</span> <a href="https://profile.tarkov.com/profile/gifts" target="_blank" rel="noopener">profile.tarkov.com</a></span></li>
+              <li><span class="num">4</span><span class="txt" data-i18n="websiteGifts.steps.3">{t.websiteGifts.steps[3]}</span></li>
+            </ol>
+            <ul class="comp-grid">
+              {gifts.map((g) => (
+                <li class="card" id={g.id}>
+                  <button
+                    class="shot"
+                    type="button"
+                    style={`aspect-ratio: ${g.reward.width} / ${g.reward.height}`}
+                    data-full={g.full.src}
+                    data-w={g.reward.width}
+                    data-h={g.reward.height}
+                    aria-label={giftText[g.textKey].name}
+                    data-i18n-aria={`websiteGifts.items.${g.textKey}.name`}>
+                    <Picture
+                      src={g.reward}
+                      formats={['avif', 'webp']}
+                      widths={[400, 760, g.reward.width].filter((w) => w <= g.reward.width)}
+                      sizes="(max-width: 700px) calc(100vw - 54px), 360px"
+                      alt={giftText[g.textKey].name}
+                      data-i18n-alt={`websiteGifts.items.${g.textKey}.name`}
+                      loading="lazy"
+                    />
+                  </button>
+                  <div class="comp-name">
+                    <span data-i18n={`websiteGifts.items.${g.textKey}.name`}>{giftText[g.textKey].name}</span>
+                    <span class="mode all" title={t.allModesTitle} data-mode="all">{t.allModes}</span>
+                  </div>
+                  <div class="info">
+                    <span class="note" data-i18n={`websiteGifts.items.${g.textKey}.note`}>{giftText[g.textKey].note}</span>
+                    <time datetime={g.added} data-added={g.added}>{t.added} {fmtDate(g.added)}</time>
+                    {g.ends && <time datetime={g.ends} data-gift-ends={g.ends}>{t.websiteGifts.ends} {fmtDate(g.ends)}</time>}
                   </div>
                 </li>
               ))}
@@ -423,7 +477,7 @@ const contribTitle = (login: string, n: number) =>
             if (!code) {
               // Compensation card: its aria-label comes from data-i18n-aria.
               const img = el.querySelector('img');
-              if (img) img.alt = t.compensation.name;
+              if (img) img.alt = get(t, img.dataset.i18nAlt || 'compensation.name') ?? img.alt;
               return;
             }
             el.setAttribute('aria-label', t.enlargeRewards + ' ' + code);
@@ -439,6 +493,9 @@ const contribTitle = (login: string, n: number) =>
           });
           document.querySelectorAll('time[data-added]').forEach((el) => {
             el.textContent = t.added + ' ' + fmtDate(el.dataset.added, locale);
+          });
+          document.querySelectorAll('time[data-gift-ends]').forEach((el) => {
+            el.textContent = t.websiteGifts.ends + ' ' + fmtDate(el.dataset.giftEnds, locale);
           });
           document.querySelectorAll('time[data-comp-date]').forEach((el) => {
             el.textContent = t.compensation[el.dataset.compDate] + ' ' + fmtDate(el.dataset.date, locale);
@@ -1268,6 +1325,12 @@ const contribTitle = (login: string, n: number) =>
     font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
+    color: var(--bright);
+  }
+  .gift-steps {
+    margin: 0 0 14px;
+  }
+  .gift-steps a {
     color: var(--bright);
   }
   .comp-name {

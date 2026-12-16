@@ -83,6 +83,24 @@
     "sent": "Envoyée le",
     "claimBy": "À récupérer avant le"
   },
+  "websiteGifts": {
+    "title": "Cadeaux du site",
+    "subtitle": "Ce n'est pas un code. Ils apparaissent sur la page Cadeaux de votre compte Battlestate, surtout grâce aux Twitch Drops. Récupérez-les sur le site, puis dans le jeu.",
+    "stepsAria": "Comment récupérer un cadeau du site",
+    "steps": [
+      "Liez Twitch à votre profil de jeu dans",
+      "Regardez des streams Tarkov avec les drops activés, puis récupérez le drop dans votre",
+      "Ouvrez la page Cadeaux et appuyez sur le bouton cadeau de la carte :",
+      "Dans le jeu, ouvrez les Messages, appuyez sur GET sur le colis, puis ouvrez le conteneur dans votre planque"
+    ],
+    "ends": "Fin des drops le",
+    "items": {
+      "winterDrops2026": {
+        "name": "Conteneur du Winter Drops Fest",
+        "note": "Twitch Drops : regardez 9 heures pour un conteneur au butin aléatoire (Commun, Rare ou Épique). 15 minutes donnent un badge de profil."
+      }
+    }
+  },
   "codeNotes": {
     "kordBreach": "Code de saison Kord Breach",
     "halloweenMeds": "Des soins pour vous aider dans les quêtes d'Halloween",
