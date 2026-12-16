@@ -95,10 +95,6 @@
     ],
     "ends": "Jusqu'au",
     "items": {
-      "winterDrops2026": {
-        "name": "Conteneur du Winter Drops Fest",
-        "note": "Twitch Drops : regardez 9 heures pour un conteneur au butin aléatoire (Commun, Rare ou Épique). 15 minutes donnent un badge de profil."
-      },
       "seasonOneSubs2026": {
         "name": "Récompenses d'abonnement Twitch de la saison 1",
         "note": "Payant : 5 abonnements Twitch (achetés ou offerts) à un streamer en live sur Tarkov. Glacière Hot Rod, portefeuille de luxe Loui Peeton, étui à plaques Twitch rare. Permanent, tous les modes."
@@ -110,6 +106,10 @@
       "streamerArmband2025": {
         "name": "Brassard d'événement streamer",
         "note": "Payant : abonnements pendant un événement organisé par des streamers en nov. 2025, uniquement chez les 5 streamers participants"
+      },
+      "streamerItemCase2024": {
+        "name": "Boîte à objets de streamer",
+        "note": "Payant : Twitch Drops « Support a Streamer », du 2 au 8 sept. 2024. Boîte 3x3 (8x11 à l'intérieur) pour les objets de streamer de la quête Collector de Fence. On ne peut plus l'obtenir, mais si vous l'avez eue vous pouvez la récupérer à nouveau ici. Sinon, c'est une récompense de la quête de Fence « Is This a Reference? »."
       }
     }
   },

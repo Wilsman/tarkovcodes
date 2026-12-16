@@ -245,7 +245,18 @@ const contribTitle = (login: string, n: number) =>
                   </button>
                   <div class="comp-name">
                     <span data-i18n={`websiteGifts.items.${g.textKey}.name`}>{giftText[g.textKey].name}</span>
-                    <span class="mode all" title={t.allModesTitle} data-mode="all">{t.allModes}</span>
+                    {g.modes && g.modes.length < modes.length ? (
+                      <span class="modes">
+                        {g.modes.map((m) => (
+                          <span class={`mode ${m}`} title={`${(t.modeTitles as Record<Mode, string>)[m]} ${t.only}`} data-mode={m}>
+                            {modeLabel[m]}
+                            <span class="only">{t.only}</span>
+                          </span>
+                        ))}
+                      </span>
+                    ) : (
+                      <span class="mode all" title={t.allModesTitle} data-mode="all">{t.allModes}</span>
+                    )}
                   </div>
                   <div class="info">
                     <span class="note" data-i18n={`websiteGifts.items.${g.textKey}.note`}>{giftText[g.textKey].note}</span>

@@ -95,10 +95,6 @@
     ],
     "ends": "Until",
     "items": {
-      "winterDrops2026": {
-        "name": "Winter Drops Fest container",
-        "note": "Twitch Drops: watch 9 hours for a container of random loot (Common, Rare or Epic). 15 minutes gets a profile badge."
-      },
       "seasonOneSubs2026": {
         "name": "Season one Twitch sub rewards",
         "note": "Paid: 5 Twitch subs (bought or gifted) to a streamer live in Tarkov. Hot Rod beverage cooler bag, Loui Peeton deluxe wallet, Twitch rare dogtag case. Permanent, all modes."
@@ -110,6 +106,10 @@
       "streamerArmband2025": {
         "name": "Streamer event armband",
         "note": "Paid: subs during a streamer-run event in Nov 2025, only on the 5 streamers taking part"
+      },
+      "streamerItemCase2024": {
+        "name": "Streamer item case",
+        "note": "Paid: \"Support a Streamer\" Twitch Drops, 2 to 8 Sep 2024. 3x3 case (8x11 inside) for the streamer items of Fence's Collector quest. Can't be earned any more, but if you got it you can claim it again here. Otherwise it's a reward from Fence's quest \"Is This a Reference?\"."
       }
     }
   },
