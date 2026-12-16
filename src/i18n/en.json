@@ -75,6 +75,14 @@
     "pvps": "Works on the seasonal PvP character",
     "pve": "Works in PvE"
   },
+  "compensation": {
+    "title": "In-game compensation",
+    "subtitle": "Not a code. Every account gets it in PvP and PvE, as a package in the in-game messages. Open Messages and press GET.",
+    "name": "Downtime compensation",
+    "note": "SPEAR 6.8, AS VAL Mod.4, ammo and mags, 3 Sudak-Tudak kits, stims, 3,000,000 roubles",
+    "sent": "Sent",
+    "claimBy": "Claim by"
+  },
   "codeNotes": {
     "kordBreach": "Kord Breach season code",
     "halloweenMeds": "Meds to help with the Halloween quests",

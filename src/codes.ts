@@ -7,6 +7,8 @@ import ninegag from './assets/rewards/9gag.png';
 import gamespark from './assets/rewards/gamespark.png';
 import pcgamesn from './assets/rewards/pcgamesn.png';
 import tarkovfpspatch from './assets/rewards/tarkovfpspatch.png';
+// Compensation
+import compensation202612 from './assets/rewards/compensation-2026-12.png';
 // Expired
 import oneYearOfEscaping from './assets/rewards/1yearofescaping.png';
 import undeadtarkov from './assets/rewards/undeadtarkov.png';
@@ -196,11 +198,32 @@ export const codes: PromoCode[] = [
   },
 ];
 
+/**
+ * In-game compensation: not a code. BSG sends it to every account as a package
+ * in the in-game messages, in PvP and PvE alike.
+ */
+export interface Compensation {
+  /** Anchor id for #links. */
+  id: string;
+  /** Date the package was sent, YYYY-MM-DD. */
+  sent: string;
+  /** Last day to claim it, YYYY-MM-DD. The card hides itself after this day. */
+  until: string;
+  /** Screenshot of the showcase you get. */
+  reward: ImageMetadata;
+}
+
+export const compensations: Compensation[] = [
+  // Downtime during technical maintenance. The package had 29d 23h left when it arrived.
+  { id: 'compensation-2026-12', sent: '2026-12-16', until: '2027-01-15', reward: compensation202612 },
+];
+
 // Shown at the top of the page and used for sitemap.xml's lastmod. Derived from
 // the newest added/expired date, so it moves with the list on its own.
 export const updated =
   codes
     .flatMap((c) => [c.added, c.expired])
+    .concat(compensations.map((c) => c.sent))
     .filter((d): d is string => Boolean(d))
     .sort()
     .at(-1) ?? '';

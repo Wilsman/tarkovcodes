@@ -75,6 +75,14 @@
     "pvps": "Fonctionne sur le personnage PvP saisonnier",
     "pve": "Fonctionne en PvE"
   },
+  "compensation": {
+    "title": "Compensation en jeu",
+    "subtitle": "Ce n'est pas un code. Chaque compte la reçoit en PvP et en PvE, sous forme de colis dans les messages du jeu. Ouvrez les Messages et appuyez sur GET.",
+    "name": "Compensation pour la maintenance",
+    "note": "SPEAR 6.8, AS VAL Mod.4, munitions et chargeurs, 3 kits Sudak-Tudak, stimulants, 3 000 000 roubles",
+    "sent": "Envoyée le",
+    "claimBy": "À récupérer avant le"
+  },
   "codeNotes": {
     "kordBreach": "Code de saison Kord Breach",
     "halloweenMeds": "Des soins pour vous aider dans les quêtes d'Halloween",

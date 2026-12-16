@@ -3,7 +3,8 @@ import '@fontsource/saira-semi-condensed/latin-400.css';
 import '@fontsource/saira-semi-condensed/latin-700.css';
 import '@fontsource/jetbrains-mono/latin-700.css';
 import CodeCard from './CodeCard.astro';
-import { codes, modes, updated } from '../codes';
+import { Picture, getImage } from 'astro:assets';
+import { codes, compensations, modes, updated } from '../codes';
 import { getContributors } from '../contributors';
 import fr from '../i18n/fr.json';
 import en from '../i18n/en.json';
@@ -46,6 +47,13 @@ const working = sorted.filter((c) => c.status === 'working');
 const expired = sorted.filter((c) => c.status === 'expired');
 // Picker counts are for working codes, since that's what the main grid shows.
 const counts = Object.fromEntries(modes.map((m) => [m, working.filter((c) => c.modes.includes(m)).length]));
+
+const fmtDate = (iso: string) =>
+  new Date(iso + 'T00:00:00Z').toLocaleDateString(dateFmt, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+// Full-size copies for the click-to-enlarge view.
+const comps = await Promise.all(
+  compensations.map(async (c) => ({ ...c, full: await getImage({ src: c.reward, format: 'webp' }) })),
+);
 
 const contributors = await getContributors();
 const contribTitle = (login: string, n: number) =>
@@ -155,6 +163,47 @@ const contribTitle = (login: string, n: number) =>
         {working.map((item, i) => <CodeCard item={item} eager={i < 3} locale={locale} />)}
       </ul>
       <p class="empty-msg" hidden data-i18n="empty">{t.empty}</p>
+
+      {
+        comps.length > 0 && (
+          <section class="comp" aria-labelledby="comp-title">
+            <h2 id="comp-title" class="comp-title" data-i18n="compensation.title">{t.compensation.title}</h2>
+            <p class="exp-sub" data-i18n="compensation.subtitle">{t.compensation.subtitle}</p>
+            <ul class="comp-grid">
+              {comps.map((c) => (
+                <li class="card" id={c.id} data-until={c.until}>
+                  <button
+                    class="shot"
+                    type="button"
+                    data-full={c.full.src}
+                    data-w={c.reward.width}
+                    data-h={c.reward.height}
+                    aria-label={t.compensation.name}
+                    data-i18n-aria="compensation.name">
+                    <Picture
+                      src={c.reward}
+                      formats={['avif', 'webp']}
+                      widths={[400, 760, c.reward.width].filter((w) => w <= c.reward.width)}
+                      sizes="(max-width: 700px) calc(100vw - 54px), 360px"
+                      alt={t.compensation.name}
+                      loading="lazy"
+                    />
+                  </button>
+                  <div class="comp-name">
+                    <span data-i18n="compensation.name">{t.compensation.name}</span>
+                    <span class="mode all" title={t.allModesTitle} data-mode="all">{t.allModes}</span>
+                  </div>
+                  <div class="info">
+                    <span class="note" data-i18n="compensation.note">{t.compensation.note}</span>
+                    <time datetime={c.sent} data-comp-date="sent" data-date={c.sent}>{t.compensation.sent} {fmtDate(c.sent)}</time>
+                    <time datetime={c.until} data-comp-date="claimBy" data-date={c.until}>{t.compensation.claimBy} {fmtDate(c.until)}</time>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
 
       {
         expired.length > 0 && (
@@ -370,7 +419,13 @@ const contribTitle = (login: string, n: number) =>
             el.setAttribute('aria-label', t.copyAria + ' ' + el.dataset.code);
           });
           document.querySelectorAll('.shot').forEach((el) => {
-            const code = el.closest('li').querySelector('[data-code]').dataset.code;
+            const code = el.closest('li').querySelector('[data-code]')?.dataset.code;
+            if (!code) {
+              // Compensation card: its aria-label comes from data-i18n-aria.
+              const img = el.querySelector('img');
+              if (img) img.alt = t.compensation.name;
+              return;
+            }
             el.setAttribute('aria-label', t.enlargeRewards + ' ' + code);
             const img = el.querySelector('img');
             if (img) img.alt = t.rewards + ' ' + code;
@@ -384,6 +439,9 @@ const contribTitle = (login: string, n: number) =>
           });
           document.querySelectorAll('time[data-added]').forEach((el) => {
             el.textContent = t.added + ' ' + fmtDate(el.dataset.added, locale);
+          });
+          document.querySelectorAll('time[data-comp-date]').forEach((el) => {
+            el.textContent = t.compensation[el.dataset.compDate] + ' ' + fmtDate(el.dataset.date, locale);
           });
           document.querySelectorAll('time[data-expired]').forEach((el) => {
             el.textContent = t.expiredStatus + ' ' + fmtDate(el.dataset.expired, locale);
@@ -531,6 +589,13 @@ const contribTitle = (login: string, n: number) =>
           clearTimeout(t);
           t = setTimeout(() => toast.classList.remove('show'), 1600);
         });
+
+        // Compensation packages can't be claimed after their last day, so hide them.
+        document.querySelectorAll('li[data-until]').forEach((card) => {
+          if (Date.now() > Date.parse(card.dataset.until + 'T23:59:59Z')) card.hidden = true;
+        });
+        const comp = document.querySelector('.comp');
+        if (comp && !comp.querySelector('li:not([hidden])')) comp.hidden = true;
 
         // "I play" picker: show the codes that work in the chosen mode
         const KEY = 'tc-mode';
@@ -882,7 +947,8 @@ const contribTitle = (login: string, n: number) =>
   }
 
   /* Grid of cards */
-  .grid {
+  .grid,
+  .comp-grid {
     list-style: none;
     margin: 0;
     padding: 0;
@@ -1188,6 +1254,30 @@ const contribTitle = (login: string, n: number) =>
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--muted);
+  }
+
+  /* In-game compensation: not a code, so no copy button */
+  .comp {
+    margin-top: 40px;
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+  }
+  .comp-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--bright);
+  }
+  .comp-name {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--bright);
   }
 
   /* Expired codes: closed by default, dimmed cards */
