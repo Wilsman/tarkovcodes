@@ -240,13 +240,15 @@ export interface WebsiteGift {
   ends?: string;
   /** Modes the reward goes to. Leave out for all modes; [] when nobody knows yet (no badge). */
   modes?: Mode[];
-  /** Picture of the gift as the site shows it. */
-  reward: ImageMetadata;
+  /** Picture of the gift as the site shows it. Leave out until someone sends one. */
+  reward?: ImageMetadata;
 }
 
 export const websiteGifts: WebsiteGift[] = [
   // Reward for Early Test Server (ETS) testers. Never announced, so no date.
   { id: 'ets-tester', textKey: 'etsTester', modes: [], reward: etsTester },
+  // Lunar New Year gift for every account, PvP and PvE.
+  { id: 'lunar-new-year-2026', textKey: 'lunarNewYear2026', added: '2026-02-17' },
   // New Year gift for every account, given with update 1.0.1.0 on 24 Dec 2025.
   { id: 'new-year-gift-2025', textKey: 'newYearGift2025', added: '2025-12-24', modes: [], reward: newYearGift2025 },
   // Paid Twitch sub rewards. The campaigns are over, but claimed-on-Twitch rewards still sit on the Gifts page.

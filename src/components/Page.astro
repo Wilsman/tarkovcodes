@@ -56,7 +56,7 @@ const comps = await Promise.all(
 );
 
 const gifts = await Promise.all(
-  websiteGifts.map(async (g) => ({ ...g, full: await getImage({ src: g.reward, format: 'webp' }) })),
+  websiteGifts.map(async (g) => ({ ...g, full: g.reward ? await getImage({ src: g.reward, format: 'webp' }) : null })),
 );
 const giftText = t.websiteGifts.items as Record<string, { name: string; note: string }>;
 
@@ -224,6 +224,7 @@ const contribTitle = (login: string, n: number) =>
             <ul class="comp-grid">
               {gifts.map((g) => (
                 <li class="card" id={g.id}>
+                  {g.reward && g.full ? (
                   <button
                     class="shot"
                     type="button"
@@ -243,6 +244,9 @@ const contribTitle = (login: string, n: number) =>
                       loading="lazy"
                     />
                   </button>
+                  ) : (
+                    <div class="shot empty" style="aspect-ratio: 288 / 153">{t.noScreenshotYet}</div>
+                  )}
                   <div class="comp-name">
                     <span data-i18n={`websiteGifts.items.${g.textKey}.name`}>{giftText[g.textKey].name}</span>
                     {g.modes?.length === 0 ? null : g.modes && g.modes.length < modes.length ? (
