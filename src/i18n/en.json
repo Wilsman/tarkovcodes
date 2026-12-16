@@ -95,9 +95,13 @@
     ],
     "ends": "Until",
     "items": {
-      "etsGift2026": {
-        "name": "ETS gift",
-        "note": "Holiday gift for players on the Early Test Server (ETS), which every game owner can join from the launcher. Battlestate hasn't posted what's inside; the picture shows a scoped rifle, ammo, a bag, drinks, food and Christmas ornaments."
+      "etsTester": {
+        "name": "ETS tester gift",
+        "note": "For players who tested on the Early Test Server (ETS). Battlestate never announced it. The picture shows an FN SCAR-L in a weapon case with ammo. SPT (the offline fan version) copies it as a SCAR-L, 6 magazines, 300 M855A1 rounds, a weapon case and a keycard holder case."
+      },
+      "newYearGift2025": {
+        "name": "New Year gift 2025",
+        "note": "Free for every account, added with update 1.0.1.0 on 24 Dec 2025. Players reported a sniper rifle and a cooler bag; the picture also shows ammo, drinks, food and Christmas ornaments. The items arrive as a system message in game."
       },
       "seasonOneSubs2026": {
         "name": "Season one Twitch sub rewards",

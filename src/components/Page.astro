@@ -260,7 +260,7 @@ const contribTitle = (login: string, n: number) =>
                   </div>
                   <div class="info">
                     <span class="note" data-i18n={`websiteGifts.items.${g.textKey}.note`}>{giftText[g.textKey].note}</span>
-                    <time datetime={g.added} data-added={g.added}>{t.added} {fmtDate(g.added)}</time>
+                    {g.added && <time datetime={g.added} data-added={g.added}>{t.added} {fmtDate(g.added)}</time>}
                     {g.ends && <time datetime={g.ends} data-gift-ends={g.ends}>{t.websiteGifts.ends} {fmtDate(g.ends)}</time>}
                   </div>
                 </li>
