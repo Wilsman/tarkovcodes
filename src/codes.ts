@@ -1,6 +1,8 @@
 import type { ImageMetadata } from 'astro';
 import type en from './i18n/en.json';
 // Working
+import fourgamer from './assets/rewards/4gamer.png';
+import insidergaming from './assets/rewards/insidergaming.png';
 import read80lv from './assets/rewards/read80lv.png';
 import inven from './assets/rewards/inven.png';
 import ninegag from './assets/rewards/9gag.png';
@@ -10,6 +12,7 @@ import tarkovfpspatch from './assets/rewards/tarkovfpspatch.png';
 // Compensation
 import compensation202612 from './assets/rewards/compensation-2026-12.png';
 // Website gifts
+import newYearGift2027 from './assets/rewards/new-year-gift-2027.png';
 import streamerItemCase2024 from './assets/rewards/streamer-item-case-2024.png';
 import etsTester from './assets/rewards/ets-tester.png';
 import newYearGift2025 from './assets/rewards/new-year-gift-2025.png';
@@ -63,6 +66,8 @@ export interface PromoCode {
 // Order here doesn't matter: the page sorts by `added`, newest first.
 export const codes: PromoCode[] = [
   // ---- Working ----
+  { code: '4GAMER', status: 'working', modes: ALL_MODES, added: '2026-12-26', reward: fourgamer },
+  { code: 'INSIDERGAMING', status: 'working', modes: ALL_MODES, added: '2026-12-26', reward: insidergaming },
   { code: 'READ80LV', status: 'working', modes: ALL_MODES, added: '2026-11-17', reward: read80lv },
   { code: 'PCGAMESN', status: 'working', modes: ALL_MODES, added: '2026-08-03', noteKey: 'kordBreach', reward: pcgamesn },
   { code: 'GAMESPARK', status: 'working', modes: ALL_MODES, added: '2026-08-03', noteKey: 'kordBreach', reward: gamespark },
@@ -245,6 +250,8 @@ export interface WebsiteGift {
 }
 
 export const websiteGifts: WebsiteGift[] = [
+  // New Year gift 2027 (the site's card art is gift_2027_gift.jpg).
+  { id: 'new-year-gift-2027', textKey: 'newYearGift2027', added: '2026-12-26', modes: [], reward: newYearGift2027 },
   // Reward for Early Test Server (ETS) testers. Never announced, so no date.
   { id: 'ets-tester', textKey: 'etsTester', modes: [], reward: etsTester },
   // Lunar New Year gift for every account, PvP and PvE.
