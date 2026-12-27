@@ -2,6 +2,7 @@ import type { ImageMetadata } from 'astro';
 import type en from './i18n/en.json';
 // Working
 import fourgamer from './assets/rewards/4gamer.png';
+import gamemeca from './assets/rewards/gamemeca.png';
 import insidergaming from './assets/rewards/insidergaming.png';
 import read80lv from './assets/rewards/read80lv.png';
 import inven from './assets/rewards/inven.png';
@@ -66,6 +67,7 @@ export interface PromoCode {
 // Order here doesn't matter: the page sorts by `added`, newest first.
 export const codes: PromoCode[] = [
   // ---- Working ----
+  { code: 'GAMEMECA', status: 'working', modes: ALL_MODES, added: '2026-12-27', reward: gamemeca },
   { code: '4GAMER', status: 'working', modes: ALL_MODES, added: '2026-12-26', reward: fourgamer },
   { code: 'INSIDERGAMING', status: 'working', modes: ALL_MODES, added: '2026-12-26', reward: insidergaming },
   { code: 'READ80LV', status: 'working', modes: ALL_MODES, added: '2026-11-17', reward: read80lv },
